@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — CoWorkHub</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="/index.html" class="brand">CoWorkHub</a>
+      <div class="nav-links">
+        <div id="navUserMenu"></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container dashboard">
+    <aside class="sidebar">
+      <div class="sidebar-nav">
+        <button data-panel="bookings" class="active">My Bookings</button>
+        <button data-panel="memberships">Membership</button>
+        <button data-panel="assistant">AI Assistant</button>
+        <button data-panel="profile">Profile</button>
+      </div>
+    </aside>
+
+    <div>
+      <!-- Bookings panel -->
+      <section class="dashboard-panel active" id="panel-bookings">
+        <div class="panel-header">
+          <h2>My Bookings</h2>
+          <a href="/index.html" class="btn btn-primary btn-sm">Book a space</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Workspace</th>
+                <th>Room</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="bookingsBody">
+              <tr><td colspan="7" class="loading">Loading bookings…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination" id="bookingsPagination"></div>
+      </section>
+
+      <!-- Memberships panel -->
+      <section class="dashboard-panel" id="panel-memberships">
+        <div class="panel-header">
+          <h2>Membership</h2>
+        </div>
+
+        <h3 style="font-size: 15px; margin-bottom: 12px;">Available plans</h3>
+        <div class="grid" id="plansGrid" style="margin-bottom: 40px;">
+          <div class="loading">Loading plans…</div>
+        </div>
+
+        <h3 style="font-size: 15px; margin-bottom: 12px;">Your membership history</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Plan</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="membershipsBody">
+              <tr><td colspan="5" class="loading">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- AI Assistant panel -->
+      <section class="dashboard-panel" id="panel-assistant">
+        <div class="panel-header">
+          <h2>AI Assistant</h2>
+        </div>
+        <div class="ai-box">
+          <h3>Find your perfect workspace</h3>
+          <p class="hint">Describe what you need (e.g. "a quiet desk near Ludhiana with parking") and the assistant will suggest a match.</p>
+          <textarea id="aiQuery" placeholder="I need a meeting room for 6 people with a projector..."></textarea>
+          <button class="btn btn-primary" id="aiSubmit" style="margin-top: 12px;">Ask assistant</button>
+          <div id="aiResponse" class="ai-response"></div>
+        </div>
+      </section>
+
+      <!-- Profile panel -->
+      <section class="dashboard-panel" id="panel-profile">
+        <div class="panel-header">
+          <h2>Profile</h2>
+        </div>
+        <div class="table-wrap" style="padding: 20px;" id="profileBox">
+          <div class="loading">Loading profile…</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
