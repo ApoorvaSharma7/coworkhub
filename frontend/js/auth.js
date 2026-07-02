@@ -38,6 +38,15 @@ const Auth = {
   },
 };
 
+/**
+ * Returns a stable, workspace-specific photo URL.
+ * Same workspace id always resolves to the same image (seeded), so
+ * cards don't "shuffle" photos between page loads/reloads.
+ */
+function workspaceImage(seed, width = 600, height = 400) {
+  return `https://picsum.photos/seed/coworkhub-${seed}/${width}/${height}`;
+}
+
 function toast(message, type = 'success') {
   const el = document.getElementById('toast');
   if (!el) return;

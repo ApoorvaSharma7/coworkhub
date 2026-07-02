@@ -20,7 +20,6 @@ const roomRoutes = require('./src/routes/roomRoutes');
 const bookingRoutes = require('./src/routes/bookingRoutes');
 const membershipRoutes = require('./src/routes/membershipRoutes');
 const occupancyRoutes = require('./src/routes/occupancyRoutes');
-const aiRoutes = require('./src/routes/aiRoutes');
 
 const app = express();
 
@@ -69,7 +68,6 @@ v1.use('/rooms', roomRoutes);
 v1.use('/bookings', bookingRoutes);
 v1.use('/memberships', membershipRoutes);
 v1.use('/occupancy', occupancyRoutes);
-v1.use('/ai', aiRoutes);
 
 app.use('/api/v1', apiLimiter, v1);
 // Unversioned alias so the frontend can call /api/* directly too

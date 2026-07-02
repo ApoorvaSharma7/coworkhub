@@ -33,7 +33,9 @@ function renderWorkspaces(workspaces) {
     .map(
       (w) => `
       <a class="card" href="/workspace-detail.html?id=${w._id}">
-        <div class="card-image">🏢</div>
+        <div class="card-image">
+          <img src="${workspaceImage(w._id)}" alt="${escapeHtml(w.name)}" loading="lazy" />
+        </div>
         <div class="card-body">
           <h3>${escapeHtml(w.name)}</h3>
           <div class="location">${escapeHtml(w.location)}</div>

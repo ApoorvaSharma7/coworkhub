@@ -167,31 +167,6 @@ async function loadMemberships() {
   }
 }
 
-// --- AI Assistant ---
-document.getElementById('aiSubmit').addEventListener('click', async () => {
-  const query = document.getElementById('aiQuery').value.trim();
-  const responseEl = document.getElementById('aiResponse');
-  if (!query) {
-    toast('Describe what you are looking for first', 'error');
-    return;
-  }
-
-  const btn = document.getElementById('aiSubmit');
-  btn.disabled = true;
-  btn.textContent = 'Thinking…';
-  responseEl.textContent = '';
-
-  try {
-    const res = await api.post('/ai/recommend', { query });
-    responseEl.textContent = res.summary || JSON.stringify(res.recommendations, null, 2);
-  } catch (err) {
-    toast(err.message, 'error');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'Ask assistant';
-  }
-});
-
 // --- Profile ---
 async function loadProfile() {
   const box = document.getElementById('profileBox');

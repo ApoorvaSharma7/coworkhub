@@ -27,6 +27,12 @@ async function loadWorkspace() {
 }
 
 function renderHeader(workspace) {
+  const coverEl = document.getElementById('detailCover');
+  const coverImg = document.getElementById('detailCoverImg');
+  coverImg.src = workspaceImage(workspace._id, 1200, 500);
+  coverImg.alt = workspace.name;
+  coverEl.style.display = 'block';
+
   document.getElementById('workspaceHeader').innerHTML = `
     <h1 style="font-size: 32px; margin-bottom: 4px;">${escapeHtml(workspace.name)}</h1>
     <p style="color: var(--color-text-secondary); margin-bottom: 12px;">${escapeHtml(workspace.location)}</p>
