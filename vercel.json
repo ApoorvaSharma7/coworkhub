@@ -20,6 +20,10 @@
       "destination": "/frontend/pages/auth/register.html"
     },
     {
+      "source": "/memberships",
+      "destination": "/frontend/pages/workspaces/memberships.html"
+    },
+    {
       "source": "/login",
       "destination": "/frontend/pages/auth/login.html"
     },
