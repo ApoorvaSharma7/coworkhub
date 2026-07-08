@@ -1,56 +1,188 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CoWorkHub — Find your next workspace</title>
-  <link rel="stylesheet" href="/css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Coworking Spaces | CoWorkHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/components/navbar.css">
+  <style>
+    .cta-bg {
+      background-image: linear-gradient(to right, rgba(17, 24, 39, 0.9), rgba(17, 24, 39, 0.9)), url('https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&q=80&w=2000');
+      background-size: cover;
+      background-position: center;
+    }
+    .feature-card {
+      background: white;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+  </style>
 </head>
-<body>
-  <nav class="navbar">
-    <div class="container">
-      <a href="/index.html" class="brand">CoWorkHub</a>
-      <div class="nav-links">
-        <a href="/index.html#workspaces" class="hide-mobile">Browse</a>
-        <div id="navUserMenu"></div>
-      </div>
-    </div>
-  </nav>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased min-h-screen flex flex-col">
+  <!-- Navbar injected here -->
+  <nav id="navbar" class="glass-nav fixed w-full z-50 transition-all duration-300"></nav>
+  
+  <main class="flex-grow pt-24">
+    
+    <!-- Hero Section -->
+    <section class="min-h-[80vh] flex flex-col items-center justify-center text-center px-4 hero-section relative overflow-hidden">
+      <!-- Decorative background blobs -->
+      <div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-50 -z-10"></div>
+      <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-gray-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50 -z-10"></div>
 
-  <header class="hero">
-    <div class="container">
-      <h1>Work from anywhere,<br />book it in seconds.</h1>
-      <p>Discover desks and meeting rooms in coworking spaces near you, and manage every booking in one place.</p>
-      <form class="search-bar" id="searchForm">
-        <input type="text" id="searchInput" placeholder="Search by workspace or city..." />
-        <button type="submit" class="btn btn-primary">Search</button>
-      </form>
-      <div class="hero-visual">
-        <img src="https://picsum.photos/seed/coworkhub-hero/1200/680" alt="A bright coworking space" />
+      <h1 class="text-6xl md:text-8xl font-extrabold tracking-tight mb-8 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-500 max-w-5xl">
+        Work from Anywhere.
+      </h1>
+      <p class="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto mb-12">
+        Discover and book premium workspaces tailored to your needs. Experience the future of coworking with CoWorkHub.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+        <a href="/explore" class="btn-primary px-10 py-4 rounded-full text-white font-bold text-lg shadow-lg hover:shadow-xl hover:scale-105 transition-all w-full sm:w-auto bg-black border border-transparent">
+          Explore Spaces
+        </a>
+        <a href="/signup" class="px-10 py-4 rounded-full bg-white hover:bg-gray-50 text-gray-900 font-bold text-lg border border-gray-300 shadow-sm transition-all hover:scale-105 w-full sm:w-auto">
+          Join Now
+        </a>
       </div>
-    </div>
-  </header>
+    </section>
 
-  <main class="container">
-    <section class="section" id="workspaces">
-      <div class="section-header">
-        <h2>Available workspaces</h2>
+    <!-- Features Section -->
+    <section class="py-24 px-4 max-w-7xl mx-auto gs-reveal">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-extrabold tracking-tight mb-4">Why Choose CoWorkHub?</h2>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">We provide everything you need to do your best work, seamlessly integrated into one premium platform.</p>
       </div>
-      <div id="workspaceGrid" class="grid">
-        <div class="loading">Loading workspaces…</div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div class="feature-card p-8 rounded-2xl shadow-sm">
+          <div class="w-14 h-14 bg-black rounded-xl flex items-center justify-center mb-6 shadow-lg">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+          </div>
+          <h3 class="text-2xl font-bold mb-3">Prime Locations</h3>
+          <p class="text-gray-600 leading-relaxed">Access beautifully designed workspaces in the heart of the city, perfectly suited for deep work or client meetings.</p>
+        </div>
+        <div class="feature-card p-8 rounded-2xl shadow-sm">
+          <div class="w-14 h-14 bg-black rounded-xl flex items-center justify-center mb-6 shadow-lg">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+          </div>
+          <h3 class="text-2xl font-bold mb-3">Instant Booking</h3>
+          <p class="text-gray-600 leading-relaxed">Reserve a hot desk, dedicated office, or conference room in seconds with real-time availability updates.</p>
+        </div>
+        <div class="feature-card p-8 rounded-2xl shadow-sm">
+          <div class="w-14 h-14 bg-black rounded-xl flex items-center justify-center mb-6 shadow-lg">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+          </div>
+          <h3 class="text-2xl font-bold mb-3">Community</h3>
+          <p class="text-gray-600 leading-relaxed">Join a vibrant community of professionals, entrepreneurs, and creatives. Network and grow your business.</p>
+        </div>
       </div>
-      <div class="pagination" id="pagination"></div>
+    </section>
+
+    <!-- How it works -->
+    <section class="py-24 bg-white border-t border-b gs-reveal">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex flex-col lg:flex-row items-center gap-16">
+          <div class="lg:w-1/2">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1000" alt="Collaboration" class="rounded-2xl shadow-2xl">
+          </div>
+          <div class="lg:w-1/2">
+            <h2 class="text-4xl font-extrabold tracking-tight mb-8">How it works</h2>
+            <div class="space-y-8">
+              <div class="flex gap-4">
+                <div class="flex-shrink-0 w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center text-xl font-bold border">1</div>
+                <div>
+                  <h4 class="text-xl font-bold mb-2">Find your space</h4>
+                  <p class="text-gray-600">Browse our curated list of premium coworking spaces and filter by location or amenities.</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="flex-shrink-0 w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center text-xl font-bold border">2</div>
+                <div>
+                  <h4 class="text-xl font-bold mb-2">Book instantly</h4>
+                  <p class="text-gray-600">Select your preferred date and time, and secure your spot immediately with our real-time system.</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="flex-shrink-0 w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center text-xl font-bold border">3</div>
+                <div>
+                  <h4 class="text-xl font-bold mb-2">Show up and work</h4>
+                  <p class="text-gray-600">Arrive at the location, check in, and focus on what you do best in a productive environment.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 cta-bg text-white text-center px-4 gs-reveal">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-5xl font-extrabold tracking-tight mb-6 drop-shadow-md">Ready to elevate your workday?</h2>
+        <p class="text-xl mb-10 text-gray-300 drop-shadow">Join thousands of professionals who have transformed the way they work.</p>
+        <a href="/signup" class="btn-primary inline-block px-12 py-4 rounded-full bg-white text-black font-bold text-lg shadow-xl hover:scale-105 transition-transform">Get Started Today</a>
+      </div>
     </section>
   </main>
-
-  <footer>
-    <div class="container">CoWorkHub — a backend engineering course project.</div>
+  
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+        <div class="col-span-1 md:col-span-2">
+          <a href="/" class="text-3xl font-bold tracking-tighter mb-4 block">CoWorkHub<span class="text-blue-500">.</span></a>
+          <p class="text-gray-400 max-w-sm mt-4">The ultimate platform for discovering, booking, and managing premium coworking spaces worldwide.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-lg mb-4">Platform</h4>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="/explore" class="hover:text-white transition-colors">Explore Spaces</a></li>
+            <li><a href="/login" class="hover:text-white transition-colors">Log In</a></li>
+            <li><a href="/signup" class="hover:text-white transition-colors">Sign Up</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+        <p>&copy; 2026 CoWorkHub. All rights reserved.</p>
+      </div>
+    </div>
   </footer>
 
-  <div id="toast"></div>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      gsap.registerPlugin(ScrollTrigger);
 
-  <script src="/js/api.js"></script>
-  <script src="/js/auth.js"></script>
-  <script src="/js/home.js"></script>
+      gsap.from(".hero-section h1", { y: 40, opacity: 0, duration: 1.2, ease: "power4.out", delay: 0.2 });
+      gsap.from(".hero-section p", { y: 30, opacity: 0, duration: 1, delay: 0.5, ease: "power3.out" });
+      gsap.from(".hero-section .flex a", { y: 30, duration: 0.8, delay: 0.8, ease: "power2.out", stagger: 0.2 });
+
+      const revealElements = document.querySelectorAll(".gs-reveal");
+      revealElements.forEach((elem) => {
+        gsap.from(elem, {
+          scrollTrigger: {
+            trigger: elem,
+            start: "top 85%", 
+          },
+          y: 50,
+          opacity: 0,
+          duration: 1,
+          ease: "power3.out"
+        });
+      });
+    });
+  </script>
+  
+  <script src="/js/core/config.js"></script>
+  <script src="/js/core/state.js"></script>
+  <script src="/js/services/api.js"></script>
+  <script src="/js/components/navbar.js"></script>
 </body>
 </html>

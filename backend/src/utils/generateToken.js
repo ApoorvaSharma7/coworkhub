@@ -1,13 +1,8 @@
 const jwt = require('jsonwebtoken');
+const env = require('../config/env');
 
-/**
- * Signs a JWT for a given user id + role.
- * Used by the auth controller after register/login.
- */
-const generateToken = (userId, role) => {
-  return jwt.sign({ id: userId, role }, process.env.JWT_SECRET, {
-    expiresIn: process.env.JWT_EXPIRES_IN || '7d',
-  });
+const generateToken = (id, role) => {
+  return jwt.sign({ id, role }, env.jwtSecret, { expiresIn: '30d' });
 };
 
 module.exports = generateToken;

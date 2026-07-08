@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memberships | CoWorkHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/components/navbar.css">
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased min-h-screen flex flex-col">
+  <nav id="navbar" class="glass-nav fixed w-full z-50 transition-all duration-300"></nav>
+  
+  <main class="flex-grow pt-32 pb-24 px-4">
+    <div class="max-w-7xl mx-auto text-center mb-16">
+      <h1 class="text-5xl font-extrabold tracking-tight mb-4">Membership Plans</h1>
+      <p class="text-xl text-gray-600 max-w-2xl mx-auto">Choose a plan that fits your work style. Unlock premium amenities, networking events, and seamless access across all our spaces.</p>
+    </div>
+
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
+      
+      <!-- Hot Desk Monthly -->
+      <div class="bg-white rounded-3xl p-10 shadow-lg border relative flex flex-col membership-card transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+        <h3 class="text-2xl font-bold mb-2">Hot Desk Monthly</h3>
+        <p class="text-gray-500 mb-6">Perfect for freelancers and remote workers who need flexibility.</p>
+        <div class="mb-8">
+          <span class="text-5xl font-extrabold">$199</span>
+          <span class="text-gray-500">/mo</span>
+        </div>
+        <ul class="space-y-4 mb-10 flex-grow">
+          <li class="flex items-center gap-3"><div class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-sm">✓</div> Access to any open desk</li>
+          <li class="flex items-center gap-3"><div class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-sm">✓</div> High-speed secure Wi-Fi</li>
+          <li class="flex items-center gap-3"><div class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-sm">✓</div> Unlimited coffee & tea</li>
+          <li class="flex items-center gap-3"><div class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-sm">✓</div> 2 hours of meeting room credits</li>
+        </ul>
+        <button onclick="subscribe('Hot Desk Monthly')" class="w-full py-4 rounded-xl font-bold bg-gray-100 text-gray-900 hover:bg-gray-200 transition-colors">Select Plan</button>
+      </div>
+
+      <!-- Dedicated Office Yearly -->
+      <div class="bg-black text-white rounded-3xl p-10 shadow-2xl border border-gray-800 relative flex flex-col membership-card transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+        <div class="absolute top-0 right-8 transform -translate-y-1/2">
+          <span class="bg-blue-600 text-white text-xs font-bold uppercase tracking-wider py-1 px-3 rounded-full">Most Popular</span>
+        </div>
+        <h3 class="text-2xl font-bold mb-2">Dedicated Office Yearly</h3>
+        <p class="text-gray-400 mb-6">For small teams requiring a permanent, private environment.</p>
+        <div class="mb-8">
+          <span class="text-5xl font-extrabold">$899</span>
+          <span class="text-gray-400">/mo (billed annually)</span>
+        </div>
+        <ul class="space-y-4 mb-10 flex-grow">
+          <li class="flex items-center gap-3"><div class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-white text-sm">✓</div> Private lockable office</li>
+          <li class="flex items-center gap-3"><div class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-white text-sm">✓</div> 24/7 building access</li>
+          <li class="flex items-center gap-3"><div class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-white text-sm">✓</div> Mail and package handling</li>
+          <li class="flex items-center gap-3"><div class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-white text-sm">✓</div> 10 hours of meeting room credits</li>
+        </ul>
+        <button onclick="subscribe('Dedicated Office Yearly')" class="w-full py-4 rounded-xl font-bold bg-white text-black hover:bg-gray-200 transition-colors">Select Plan</button>
+      </div>
+
+    </div>
+  </main>
+  
+  <script src="/js/core/config.js"></script>
+  <script src="/js/core/state.js"></script>
+  <script src="/js/services/api.js"></script>
+  <script src="/js/components/navbar.js"></script>
+  <script src="/js/pages/memberships.js"></script>
+</body>
+</html>

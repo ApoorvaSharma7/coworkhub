@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard | CoWorkHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/components/navbar.css">
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased min-h-screen flex flex-col">
+  <nav id="navbar" class="glass-nav fixed w-full z-50 transition-all duration-300"></nav>
+  
+  <main class="flex-grow pt-24">
+    
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-3xl font-bold mb-8">My Bookings</h2>
+      <div id="bookingsList" class="space-y-4"></div>
+    </div>
+    <script src="/js/pages/dashboard.js"></script>
+  
+  </main>
+  
+  <footer class="bg-white border-t py-8 text-center mt-12">
+    <p class="text-gray-500">&copy; 2026 CoWorkHub. Premium workspaces.</p>
+  </footer>
+
+  <script src="/js/core/config.js"></script>
+  <script src="/js/core/state.js"></script>
+  <script src="/js/services/api.js"></script>
+  <script src="/js/components/navbar.js"></script>
+</body>
+</html>

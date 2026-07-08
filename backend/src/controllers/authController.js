@@ -1,83 +1,45 @@
-const { validationResult } = require('express-validator');
-const asyncHandler = require('../utils/asyncHandler');
-const generateToken = require('../utils/generateToken');
 const User = require('../models/User');
+const generateToken = require('../utils/generateToken');
+const catchAsync = require('../utils/catchAsync');
 
-// @desc    Register a new user
-// @route   POST /api/auth/register
-// @access  Public
-const register = asyncHandler(async (req, res) => {
-  const errors = validationResult(req);
-  if (!errors.isEmpty()) {
-    return res.status(400).json({ errors: errors.array() });
+exports.registerUser = catchAsync(async (req, res) => {
+  const { name, email, password, role } = req.body;
+  const userExists = await User.findOne({ email });
+  if (userExists) {
+    return res.status(400).json({ message: 'User already exists' });
   }
-
-  const { name, email, password, role, phone } = req.body;
-
-  const existing = await User.findOne({ email });
-  if (existing) {
-    return res.status(400).json({ message: 'Email already registered' });
+  const user = await User.create({ name, email, passwordHash: password, role });
+  if (user) {
+    const token = generateToken(user._id, user.role);
+    res.cookie('jwt', token, { httpOnly: true, maxAge: 30 * 24 * 60 * 60 * 1000 });
+    res.status(201).json({ _id: user._id, name: user.name, email: user.email, role: user.role, token });
+  } else {
+    res.status(400).json({ message: 'Invalid user data' });
   }
-
-  // Only allow "owner" at signup; "admin" must be created by another admin/seed.
-  const safeRole = role === 'owner' ? 'owner' : 'member';
-
-  const user = await User.create({ name, email, password, role: safeRole, phone });
-
-  const token = generateToken(user._id, user.role);
-
-  res.status(201).json({
-    token,
-    user: {
-      id: user._id,
-      name: user.name,
-      email: user.email,
-      role: user.role,
-    },
-  });
 });
 
-// @desc    Login user
-// @route   POST /api/auth/login
-// @access  Public
-const login = asyncHandler(async (req, res) => {
-  const errors = validationResult(req);
-  if (!errors.isEmpty()) {
-    return res.status(400).json({ errors: errors.array() });
-  }
-
+exports.loginUser = catchAsync(async (req, res) => {
   const { email, password } = req.body;
-
-  const user = await User.findOne({ email }).select('+password');
-  if (!user || !(await user.comparePassword(password))) {
-    return res.status(401).json({ message: 'Invalid email or password' });
+  const user = await User.findOne({ email });
+  if (user && (await user.matchPassword(password))) {
+    const token = generateToken(user._id, user.role);
+    res.cookie('jwt', token, { httpOnly: true, maxAge: 30 * 24 * 60 * 60 * 1000 });
+    res.json({ _id: user._id, name: user.name, email: user.email, role: user.role, token });
+  } else {
+    res.status(401).json({ message: 'Invalid email or password' });
   }
-
-  const token = generateToken(user._id, user.role);
-
-  res.json({
-    token,
-    user: {
-      id: user._id,
-      name: user.name,
-      email: user.email,
-      role: user.role,
-    },
-  });
 });
 
-// @desc    Get logged-in user's profile
-// @route   GET /api/auth/me
-// @access  Private
-const getMe = asyncHandler(async (req, res) => {
-  res.json({
-    id: req.user._id,
-    name: req.user.name,
-    email: req.user.email,
-    role: req.user.role,
-    phone: req.user.phone,
-    createdAt: req.user.createdAt,
-  });
+exports.getMe = catchAsync(async (req, res) => {
+  const user = await User.findById(req.user._id).select('-passwordHash');
+  if (user) {
+    res.json(user);
+  } else {
+    res.status(404).json({ message: 'User not found' });
+  }
 });
 
-module.exports = { register, login, getMe };
+exports.logoutUser = (req, res) => {
+  res.cookie('jwt', '', { httpOnly: true, expires: new Date(0) });
+  res.json({ message: 'Logged out successfully' });
+};

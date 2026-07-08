@@ -1,0 +1,18 @@
+.manage-page .section-header {
+  align-items: flex-start;
+}
+
+.workspace-editor h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 850;
+}
+
+.workspace-editor p {
+  margin: 0 0 18px;
+  color: var(--color-text-secondary);
+}
+
+.manager-empty {
+  padding: 42px;
+}

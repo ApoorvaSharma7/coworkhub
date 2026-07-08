@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Spaces | CoWorkHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/components/navbar.css">
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased min-h-screen flex flex-col">
+  <nav id="navbar" class="glass-nav fixed w-full z-50 transition-all duration-300"></nav>
+  
+  <main class="flex-grow pt-24 pb-12">
+    <div class="max-w-7xl mx-auto px-4">
+      
+      <div class="flex flex-col md:flex-row justify-between items-end mb-8">
+        <div>
+          <h2 class="text-4xl font-extrabold tracking-tight mb-2">Explore Spaces</h2>
+          <p class="text-gray-600">Find the perfect workspace tailored to your needs.</p>
+        </div>
+        
+        <!-- Search & Filter Bar -->
+        <div class="w-full md:w-auto mt-6 md:mt-0 flex flex-col sm:flex-row gap-3">
+          <input type="text" id="searchLocation" placeholder="Search by location..." class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-black">
+          <select id="filterAmenity" class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-black bg-white">
+            <option value="">All Amenities</option>
+            <option value="Wi-Fi">Wi-Fi</option>
+            <option value="Projector">Projector</option>
+            <option value="AC">AC</option>
+            <option value="Coffee">Coffee</option>
+          </select>
+          <button id="applyFiltersBtn" class="btn-primary text-white px-6 py-2 rounded-lg font-medium">Filter</button>
+        </div>
+      </div>
+      
+      <div id="workspaceGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Workspaces injected here via JS -->
+      </div>
+      
+    </div>
+  </main>
+  
+  <script src="/js/core/config.js"></script>
+  <script src="/js/core/state.js"></script>
+  <script src="/js/services/api.js"></script>
+  <script src="/js/components/navbar.js"></script>
+  <script src="/js/pages/explore.js"></script>
+</body>
+</html>

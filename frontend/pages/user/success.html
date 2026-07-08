@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Successful | CoWorkHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/components/navbar.css">
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased min-h-screen flex flex-col">
+  <nav id="navbar" class="glass-nav fixed w-full z-50 transition-all duration-300"></nav>
+  
+  <main class="flex-grow flex items-center justify-center p-4">
+    <div id="successCard" class="bg-white rounded-3xl p-12 max-w-lg w-full shadow-2xl text-center border">
+      <div class="w-24 h-24 bg-black rounded-full flex items-center justify-center mx-auto mb-8 shadow-lg">
+        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+      </div>
+      <h2 class="text-4xl font-extrabold mb-4">Payment Successful!</h2>
+      <p class="text-gray-600 mb-8 text-lg">Thank you for subscribing to the <strong id="planNameDisplay" class="text-black"></strong>. Your premium benefits have been activated.</p>
+      
+      <a href="/dashboard" class="inline-block w-full py-4 bg-black text-white rounded-xl font-bold hover:bg-gray-800 transition-colors shadow-lg">
+        Go to Dashboard
+      </a>
+    </div>
+  </main>
+  
+  <script src="/js/core/config.js"></script>
+  <script src="/js/core/state.js"></script>
+  <script src="/js/services/api.js"></script>
+  <script src="/js/components/navbar.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const plan = urlParams.get('plan') || 'Premium Plan';
+      document.getElementById('planNameDisplay').innerText = plan;
+      
+      gsap.from("#successCard", { scale: 0.8, opacity: 0, duration: 0.6, ease: "back.out(1.7)" });
+    });
+  </script>
+</body>
+</html>

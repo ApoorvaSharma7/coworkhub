@@ -1,186 +1,114 @@
-# CoWorkHub — Coworking Space Management Platform
+# CoWorkHub — Premium Coworking Space Management Platform
 
-A backend-engineering course project: a platform where members discover and book desks/meeting
-rooms in coworking spaces, and workspace owners manage their spaces, bookings, and occupancy.
+CoWorkHub is a comprehensive, production-ready platform that bridges the gap between coworking space owners and professionals seeking premium workspaces. It allows users to discover, explore, and book desks or meeting rooms instantly, while providing workspace owners with powerful tools to manage inventory, track live occupancy, and analyze revenue.
 
-Built with **Node.js, Express, and MongoDB (Mongoose)** on the backend, and **plain HTML/CSS/JS**
-on the frontend, styled in a minimal, Apple-inspired aesthetic. The whole app is served from a
-single Express server, so it deploys as one unit.
+Built with a **Serverless-ready Backend (Node.js, Express, MongoDB)** and a **Dynamic Multi-Page Application (MPA) Frontend**, the platform is designed to be highly responsive, visually striking, and completely functional out-of-the-box.
 
 ---
 
-## Features
+## 🌟 Core Features
 
-- **Authentication & security** — JWT-based auth, password hashing (bcrypt), RBAC with three
-  roles (`member`, `owner`, `admin`), Helmet security headers, rate limiting, `express-session`
-  and `cookie-parser` wired in as middleware.
-- **Workspace & membership management** — owners create/edit/delete coworking spaces and their
-  desks/meeting rooms; admins manage membership plans; members subscribe to plans.
-- **Desk & meeting room bookings** — members pick a date/time slot, the API detects scheduling
-  clashes, calculates price, and stores the booking; users can cancel their own bookings and
-  owners can cancel bookings on their workspaces.
-- **Occupancy & booking history** — owner dashboard shows today's occupancy rate, all-time booking
-  counts, revenue, and the most-booked rooms (via a MongoDB aggregation pipeline); members see
-  their full booking history.
-- **AI Workspace Assistant** — a `/api/ai/recommend` endpoint that calls the OpenAI API (with a
-  simple keyword-matching fallback if no API key is configured) to recommend a workspace from a
-  natural-language description — demonstrates basic LLM integration and prompt engineering.
-- **Tests** — Jest + Supertest + an in-memory MongoDB instance cover the auth, workspace, room,
-  and booking flows.
+- **Beautiful, Animated UI** — A premium, Apple-inspired aesthetic built with TailwindCSS and GSAP (GreenSock) for smooth, 60fps micro-animations and scroll reveals.
+- **Robust Authentication & Security** — JWT-based authentication, bcrypt password hashing, and strict Role-Based Access Control (RBAC). Protected with Helmet security headers and rate limiting.
+- **Workspace Discovery & Search** — Users can search and filter premium workspaces by location and specific amenities (Wi-Fi, Whiteboard, Projector, etc.).
+- **Real-Time Booking System** — Instantly book hot desks, dedicated desks, and meeting rooms. Features time-clash detection to prevent double-booking.
+- **Live Occupancy Tracking** — Integrated **Socket.io** enables real-time visual updates on the frontend the moment a room is booked.
+- **Owner Dashboard & Analytics** — Workspace owners have access to a rich dashboard with **Chart.js** data visualizations displaying total spaces, active bookings, and revenue metrics.
+- **Membership Plans** — Users can browse and subscribe to premium membership plans seamlessly via an intuitive, integrated checkout flow.
+- **Clean Architecture** — Fully functional clean URL routing (`/explore`, `/dashboard`, `/checkout`) served directly via Express, ensuring a seamless MPA experience without needing a complex frontend framework.
 
-## Tech stack
+## 🛠️ Technology Stack
 
-| Layer     | Tech                                                                 |
+| Layer     | Technology                                                              |
 |-----------|-----------------------------------------------------------------------|
-| Frontend  | HTML, CSS, vanilla JavaScript (no framework, no build step)          |
-| Backend   | Node.js, Express.js                                                  |
-| Database  | MongoDB with Mongoose ODM                                            |
-| Auth      | JSON Web Tokens (JWT), bcrypt password hashing, RBAC middleware      |
-| Testing   | Jest, Supertest, mongodb-memory-server                               |
-| AI        | OpenAI Chat Completions API (optional, graceful fallback if unset)   |
+| Frontend  | Vanilla HTML5, JavaScript, TailwindCSS, GSAP, Chart.js                |
+| Backend   | Node.js, Express.js, Socket.io                                        |
+| Database  | MongoDB with Mongoose ODM                                             |
+| Security  | JSON Web Tokens (JWT), bcrypt, express-rate-limit, Helmet             |
+| Hosting   | Designed for Vercel (Serverless Backend + Static Frontend)            |
 
-## Project structure
+## 📁 Project Structure
 
-```
+```text
 coworkhub/
 ├── backend/
-│   ├── server.js                 # Express app entry point
 │   ├── src/
-│   │   ├── config/db.js          # Mongoose connection
-│   │   ├── models/                # User, Workspace, Room, Booking, Membership
-│   │   ├── middleware/            # auth (JWT), role (RBAC), logger (fs), errorHandler
-│   │   ├── controllers/           # business logic per resource
-│   │   ├── routes/                # Express routers, versioned under /api/v1
-│   │   ├── utils/                 # asyncHandler, generateToken
-│   │   └── seed/seed.js           # demo data seeder
-│   ├── tests/                     # Jest + Supertest API tests
-│   ├── package.json
-│   └── .env.example
+│   │   ├── config/       # MongoDB connection & Environment config
+│   │   ├── models/       # Mongoose Schemas (User, Workspace, Room, Booking)
+│   │   ├── middlewares/  # JWT Auth, RBAC, Error Handling, Request Logging
+│   │   ├── controllers/  # Core business logic for APIs
+│   │   ├── routes/v1/    # Versioned API route definitions
+│   │   ├── sockets/      # Socket.io event emitters for realtime bookings
+│   │   └── server.js     # Main Express application entry point
+│   └── package.json
 └── frontend/
-    ├── index.html                 # landing + browse workspaces
-    ├── login.html / register.html
-    ├── workspace-detail.html      # room selection + booking
-    ├── dashboard.html             # member dashboard (bookings, membership, AI assistant)
-    ├── owner-dashboard.html       # owner/admin dashboard (workspaces, bookings, occupancy)
-    ├── css/style.css
-    └── js/                        # api.js, auth.js, and one file per page
+    ├── css/              # Global styles and component-specific CSS
+    ├── js/
+    │   ├── core/         # Global State Management and UI/Toast helpers
+    │   ├── services/     # API integration logic
+    │   ├── components/   # Reusable UI scripts (e.g., Navbar)
+    │   └── pages/        # Page-specific logic (explore, dashboard, owner)
+    ├── pages/            # HTML views mapped to clean URLs
+    ├── index.html        # Landing page
+    └── vercel.json       # Vercel deployment configuration
 ```
 
-## Getting started
+## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js 18+
-- A MongoDB instance (local install, or a free cluster on MongoDB Atlas)
+- Node.js (v18+)
+- A MongoDB instance (local or MongoDB Atlas)
 
-### 1. Install dependencies
+### 1. Installation
+
+Clone the repository and install the backend dependencies:
 
 ```bash
 cd backend
 npm install
 ```
 
-### 2. Configure environment variables
+### 2. Environment Configuration
 
-```bash
-cp .env.example .env
-```
+Create a `.env` file in the `backend/` directory (you can copy `.env.example` if available) and add your environment variables:
 
-Edit `.env` and set at minimum:
-
-```
+```env
+PORT=5000
 MONGO_URI=mongodb://127.0.0.1:27017/coworkhub
-JWT_SECRET=some_long_random_string
-SESSION_SECRET=another_long_random_string
+JWT_SECRET=your_super_secret_jwt_key
+SESSION_SECRET=your_super_secret_session_key
+NODE_ENV=development
 ```
 
-`OPENAI_API_KEY` is optional — leave it blank and the AI assistant will use a simple
-keyword-matching fallback instead of calling OpenAI.
+### 3. Run the Application
 
-### 3. (Optional) seed demo data
+Start the local development server (this serves both the backend API and the static frontend):
 
 ```bash
-npm run seed
+npm run dev
 ```
 
-This creates three demo accounts (password for all: `password123`):
+Navigate to **http://localhost:5000** in your browser to experience the platform.
 
-| Role   | Email                  |
-|--------|-------------------------|
-| Admin  | admin@coworkhub.dev     |
-| Owner  | owner@coworkhub.dev     |
-| Member | member@coworkhub.dev    |
+## 📡 API Overview
 
-...plus two demo workspaces with desks/meeting rooms and three membership plans.
+The RESTful API is versioned under `/api/v1`. The platform includes endpoints for:
 
-### 4. Run the app
+- **Auth:** `/api/v1/auth/register`, `/api/v1/auth/login`
+- **Workspaces:** `/api/v1/workspaces` (CRUD for owners, Read-only for users)
+- **Rooms:** `/api/v1/rooms` (Manage desks and meeting rooms within workspaces)
+- **Bookings:** `/api/v1/bookings` (Create and manage reservations)
+- **Occupancy:** `/api/v1/occupancy/dashboard` (Retrieve live stats for the owner dashboard)
 
-```bash
-npm run dev     # with nodemon, auto-restarts on changes
-# or
-npm start
-```
+## ☁️ Deployment
 
-Then open **http://localhost:5000** — the backend serves both the API (`/api/...`) and the
-static frontend from the same port.
+This project is perfectly tailored for deployment on **Vercel**. 
 
-### 5. Run tests
-
-```bash
-npm test
-```
+1. Connect your GitHub repository to Vercel.
+2. The included `vercel.json` at the root automatically configures Serverless Functions for the `backend/src/server.js` backend, and statically serves the `frontend/` directory.
+3. Add your `MONGO_URI` and `JWT_SECRET` to the Vercel Environment Variables settings.
+4. Deploy!
 
 ---
 
-## API overview
-
-All routes are available under both `/api/v1` and `/api` (unversioned alias for convenience).
-
-| Method | Route                                   | Access          | Description |
-|--------|------------------------------------------|-----------------|--------------|
-| POST   | `/api/auth/register`                     | Public          | Create an account (member or owner) |
-| POST   | `/api/auth/login`                        | Public          | Log in, returns a JWT |
-| GET    | `/api/auth/me`                           | Private         | Current user's profile |
-| GET    | `/api/workspaces`                        | Public          | List/search workspaces (paginated) |
-| GET    | `/api/workspaces/:id`                    | Public          | Workspace details + its rooms |
-| POST   | `/api/workspaces`                        | Owner/Admin     | Create a workspace |
-| PUT    | `/api/workspaces/:id`                    | Owner/Admin     | Update a workspace |
-| DELETE | `/api/workspaces/:id`                    | Owner/Admin     | Delete a workspace |
-| GET    | `/api/workspaces/mine/list`              | Owner/Admin     | Workspaces you own |
-| GET    | `/api/workspaces/:workspaceId/rooms`     | Public          | List rooms/desks in a workspace |
-| POST   | `/api/workspaces/:workspaceId/rooms`     | Owner/Admin     | Add a desk/room |
-| PUT    | `/api/rooms/:id`                         | Owner/Admin     | Update a desk/room |
-| DELETE | `/api/rooms/:id`                         | Owner/Admin     | Remove a desk/room |
-| POST   | `/api/bookings`                          | Private         | Book a desk/room (with clash detection) |
-| GET    | `/api/bookings/mine`                     | Private         | Your booking history (paginated) |
-| GET    | `/api/bookings/workspace/:workspaceId`   | Owner/Admin     | Bookings for a workspace |
-| PATCH  | `/api/bookings/:id/cancel`                | Private         | Cancel a booking |
-| GET    | `/api/memberships/plans`                 | Public          | List membership plans |
-| POST   | `/api/memberships/plans`                 | Admin           | Create a plan |
-| PUT    | `/api/memberships/plans/:id`             | Admin           | Update a plan |
-| DELETE | `/api/memberships/plans/:id`             | Admin           | Delete a plan |
-| POST   | `/api/memberships/subscribe`              | Private         | Subscribe to a plan |
-| GET    | `/api/memberships/mine`                  | Private         | Your membership history |
-| PATCH  | `/api/memberships/:id/cancel`             | Private         | Cancel a membership |
-| GET    | `/api/occupancy/:workspaceId`            | Owner/Admin     | Occupancy stats & booking analytics |
-| POST   | `/api/ai/recommend`                      | Private         | AI-powered workspace recommendation |
-
-## Deployment (GitHub + a Node host)
-
-1. Push this repo to GitHub.
-2. Deploy `backend/` to any Node host (Render, Railway, Fly.io, etc.):
-   - Build command: `npm install`
-   - Start command: `npm start`
-   - Environment variables: same keys as `.env.example` (use a MongoDB Atlas connection string
-     for `MONGO_URI` in production).
-3. Since the frontend is served statically by Express (`server.js` serves `../frontend`), there's
-   nothing extra to deploy — one service serves everything.
-4. API versioning is already in place (`/api/v1/...`), so future breaking changes can ship under
-   `/api/v2` without affecting existing clients.
-
-## Notes on scope
-
-This project intentionally stays within the syllabus: core Node.js modules (`fs`, streams),
-Express fundamentals, custom middleware, JWT/RBAC security, MongoDB + Mongoose CRUD with
-pagination, basic testing/deployment practices, and a lightweight LLM integration. It avoids
-extra complexity (no ORM beyond Mongoose, no frontend framework/build tooling, no payment
-gateway) so the implementation stays readable and demonstrates the concepts clearly.
+*Designed and engineered with perfection.*

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Dashboard | CoWorkHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/components/navbar.css">
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased min-h-screen flex flex-col">
+  <nav id="navbar" class="glass-nav fixed w-full z-50 transition-all duration-300"></nav>
+  
+  <main class="flex-grow pt-24 pb-12">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-3xl font-bold mb-8">Owner Dashboard</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div class="glass-card p-6 rounded-2xl shadow-sm border text-center">
+          <h3 class="text-lg text-gray-500 font-medium">Active Bookings</h3>
+          <p class="text-5xl font-extrabold mt-3 tracking-tight" id="activeBookings">0</p>
+        </div>
+        <div class="glass-card p-6 rounded-2xl shadow-sm border text-center bg-black text-white">
+          <h3 class="text-lg text-gray-400 font-medium">Total Revenue</h3>
+          <p class="text-5xl font-extrabold mt-3 tracking-tight" id="totalRevenue">$0</p>
+        </div>
+        <div class="glass-card p-6 rounded-2xl shadow-sm border text-center">
+          <h3 class="text-lg text-gray-500 font-medium">My Spaces</h3>
+          <p class="text-5xl font-extrabold mt-3 tracking-tight" id="totalSpaces">0</p>
+        </div>
+      </div>
+      
+      <div class="bg-white p-6 rounded-2xl shadow-sm border mb-8">
+        <h3 class="text-xl font-bold mb-4">Occupancy Analytics</h3>
+        <div class="relative h-64 w-full">
+          <canvas id="occupancyChart"></canvas>
+        </div>
+      </div>
+      
+      <div>
+        <a href="/manage-spaces" class="btn-primary px-8 py-3 rounded-xl text-white font-medium inline-block">Manage Workspaces</a>
+      </div>
+    </div>
+  </main>
+  
+  <script src="/js/core/config.js"></script>
+  <script src="/js/core/state.js"></script>
+  <script src="/js/services/api.js"></script>
+  <script src="/js/components/navbar.js"></script>
+  <script src="/js/pages/owner.js"></script>
+</body>
+</html>

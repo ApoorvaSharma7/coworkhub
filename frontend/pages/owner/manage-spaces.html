@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Spaces | CoWorkHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/components/navbar.css">
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased min-h-screen flex flex-col">
+  <nav id="navbar" class="glass-nav fixed w-full z-50 transition-all duration-300"></nav>
+  
+  <main class="flex-grow pt-24 pb-12">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between items-center mb-8">
+        <h2 class="text-3xl font-bold">Manage My Spaces</h2>
+        <button onclick="document.getElementById('workspaceModal').classList.remove('hidden')" class="btn-primary px-6 py-2 rounded-lg text-white font-medium shadow-sm">
+          + Add New Workspace
+        </button>
+      </div>
+      
+      <div id="spacesList" class="space-y-6">
+        <!-- Spaces injected here via JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Workspace Modal -->
+  <div id="workspaceModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+    <div class="bg-white rounded-2xl p-8 max-w-lg w-full">
+      <h3 class="text-2xl font-bold mb-6">Add New Workspace</h3>
+      <form id="workspaceForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">Workspace Name</label>
+          <input type="text" id="wsName" required class="w-full border rounded-lg p-2 focus:ring-black focus:border-black">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Location / Address</label>
+          <input type="text" id="wsLocation" required class="w-full border rounded-lg p-2 focus:ring-black focus:border-black">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Description</label>
+          <textarea id="wsDesc" class="w-full border rounded-lg p-2 focus:ring-black focus:border-black"></textarea>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Amenities (comma separated)</label>
+          <input type="text" id="wsAmenities" placeholder="Wi-Fi, AC, Coffee" class="w-full border rounded-lg p-2 focus:ring-black focus:border-black">
+        </div>
+        <div class="flex justify-end gap-3 mt-6">
+          <button type="button" onclick="document.getElementById('workspaceModal').classList.add('hidden')" class="px-4 py-2 border rounded-lg hover:bg-gray-50">Cancel</button>
+          <button type="submit" class="btn-primary text-white px-6 py-2 rounded-lg">Save Workspace</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Room Modal -->
+  <div id="roomModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+    <div class="bg-white rounded-2xl p-8 max-w-lg w-full">
+      <h3 class="text-2xl font-bold mb-6">Add Room / Desk</h3>
+      <form id="roomForm" class="space-y-4">
+        <input type="hidden" id="roomWorkspaceId">
+        <div>
+          <label class="block text-sm font-medium mb-1">Room/Desk Name</label>
+          <input type="text" id="roomName" required class="w-full border rounded-lg p-2 focus:ring-black focus:border-black" placeholder="E.g., Hot Desk 1, Conference A">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Type</label>
+          <select id="roomType" class="w-full border rounded-lg p-2 focus:ring-black focus:border-black">
+            <option value="desk">Desk</option>
+            <option value="meeting_room">Meeting Room</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Capacity</label>
+          <input type="number" id="roomCapacity" required min="1" class="w-full border rounded-lg p-2 focus:ring-black focus:border-black">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Price Per Hour ($)</label>
+          <input type="number" id="roomPrice" required min="0" class="w-full border rounded-lg p-2 focus:ring-black focus:border-black">
+        </div>
+        <div class="flex justify-end gap-3 mt-6">
+          <button type="button" onclick="document.getElementById('roomModal').classList.add('hidden')" class="px-4 py-2 border rounded-lg hover:bg-gray-50">Cancel</button>
+          <button type="submit" class="btn-primary text-white px-6 py-2 rounded-lg">Add Room</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/core/config.js"></script>
+  <script src="/js/core/state.js"></script>
+  <script src="/js/services/api.js"></script>
+  <script src="/js/components/navbar.js"></script>
+  <script src="/js/pages/owner.js"></script>
+</body>
+</html>
