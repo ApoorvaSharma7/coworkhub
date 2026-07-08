@@ -65,3 +65,5 @@ temp/
 
 # Misc
 *.pem
+
+.vercel

@@ -10,14 +10,42 @@
       "use": "@vercel/static"
     }
   ],
-  "routes": [
+  "rewrites": [
     {
-      "src": "/api/(.*)",
-      "dest": "backend/src/server.js"
+      "source": "/api/(.*)",
+      "destination": "/backend/src/server.js"
     },
     {
-      "src": "/(.*)",
-      "dest": "frontend/$1"
+      "source": "/signup",
+      "destination": "/frontend/pages/auth/register.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/frontend/pages/auth/login.html"
+    },
+    {
+      "source": "/explore",
+      "destination": "/frontend/pages/workspaces/explore.html"
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/frontend/pages/user/dashboard.html"
+    },
+    {
+      "source": "/owner-dashboard",
+      "destination": "/frontend/pages/owner/owner-dashboard.html"
+    },
+    {
+      "source": "/workspace/:id",
+      "destination": "/frontend/pages/workspaces/workspace-detail.html"
+    },
+    {
+      "source": "/checkout",
+      "destination": "/frontend/pages/user/checkout.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/frontend/$1"
     }
   ]
 }
