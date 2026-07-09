@@ -20,20 +20,16 @@
       "destination": "/frontend/pages/auth/register.html"
     },
     {
+      "source": "/login",
+      "destination": "/frontend/pages/auth/login.html"
+    },
+    {
       "source": "/memberships",
       "destination": "/frontend/pages/workspaces/memberships.html"
     },
     {
       "source": "/manage-spaces",
       "destination": "/frontend/pages/owner/manage-spaces.html"
-    },
-    {
-      "source": "/owner-dashboard",
-      "destination": "/frontend/pages/owner/owner-dashboard.html"
-    },
-    {
-      "source": "/login",
-      "destination": "/frontend/pages/auth/login.html"
     },
     {
       "source": "/explore",
@@ -48,17 +44,16 @@
       "destination": "/frontend/pages/owner/owner-dashboard.html"
     },
     {
-      "source": "/workspace/:id",
+      "source": "/workspace",
       "destination": "/frontend/pages/workspaces/workspace-detail.html"
+    },
+    {
+      "source": "/checkout",
+      "destination": "/frontend/pages/user/checkout.html"
     },
     {
       "source": "/success",
       "destination": "/frontend/pages/user/success.html"
-    },
-    {
-      "source": "/dashboard",
-      "destination": "/frontend/pages/user/dashboard.html"
-
     },
     {
       "source": "/(.*)",
