@@ -15,12 +15,16 @@ const protect = catchAsync(async (req, res, next) => {
     return res.status(401).json({ message: 'Not authorized, no token' });
   }
 
-  const decoded = jwt.verify(token, env.jwtSecret);
-  req.user = await User.findById(decoded.id).select('-passwordHash');
-  if (!req.user) {
-    return res.status(401).json({ message: 'Not authorized, user not found' });
+  try {
+    const decoded = jwt.verify(token, env.jwtSecret);
+    req.user = await User.findById(decoded.id).select('-passwordHash');
+    if (!req.user) {
+      return res.status(401).json({ message: 'Not authorized, user not found' });
+    }
+    next();
+  } catch (err) {
+    return res.status(401).json({ message: 'Not authorized, token failed' });
   }
-  next();
 });
 
 module.exports = { protect };

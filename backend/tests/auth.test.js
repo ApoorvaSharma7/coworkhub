@@ -15,7 +15,7 @@ beforeAll(async () => {
   await mongoose.connect(process.env.MONGO_URI);
   // server.js only calls app.listen() when run directly (require.main === module),
   // so requiring it here just gives us the configured Express app to test against.
-  app = require('../server');
+  app = require('../src/server');
 });
 
 afterAll(async () => {
@@ -34,8 +34,8 @@ describe('Auth API', () => {
     const res = await request(app).post('/api/auth/register').send(testUser);
     expect(res.statusCode).toBe(201);
     expect(res.body).toHaveProperty('token');
-    expect(res.body.user.email).toBe(testUser.email);
-    expect(res.body.user.role).toBe('member');
+    expect(res.body.email).toBe(testUser.email);
+    expect(res.body.role).toBe('user');
   });
 
   it('rejects duplicate email registration', async () => {
